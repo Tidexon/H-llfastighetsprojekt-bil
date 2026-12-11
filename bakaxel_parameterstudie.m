@@ -1,15 +1,5 @@
-% =====================================================================
-%  BAKAXEL - PARAMETERSTUDIE
-%  SE1010 Hållfasthetslära gk med projekt, projekt 215
-%
-%  Räknar erforderlig axeldiameter D när en parameter i taget ändras.
-%  Övriga parametrar har värdena i bakaxel_parametrar.m.
-%  Lägg till eller ta bort rader i tabellen "studie" nedan. Namnet måste
-%  vara exakt samma som variabelns namn i bakaxel_parametrar.m.
-%
-%  Punkter där lastfallen inte är fysikaliska (bakhjulen lyfter vid
-%  inbromsning eller framhjulen lyfter vid acceleration) hoppas över.
-% =====================================================================
+%  måste vara exakt samma som variabelns namn i bakaxel_parametrar.m.
+
 
 clear; clc; close all;
 
@@ -28,7 +18,7 @@ figure('Name', 'Parameterstudie');
 for ip = 1:antal
     p_namn  = studie{ip,1};
     p_varde = studie{ip,2};
-    D_res   = NaN(size(p_varde));      % erforderlig D
+    D_res   = NaN(size(p_varde));      % D
     Dp_res  = NaN(size(p_varde));      % krav plasticering (största lastfall)
     Du_res  = NaN(size(p_varde));      % krav utmattning (största lastfall)
     k_res   = NaN(size(p_varde));      % dimensionerande lastfall

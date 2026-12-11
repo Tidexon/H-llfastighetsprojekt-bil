@@ -1,17 +1,16 @@
-% =====================================================================
-%  BAKAXEL - DEL 1 (KAPITEL 2): YTTRE KRAFTER
-%
+
+
 %  Krafter mellan hjul och mark, krafter vid bromsskivor och lager samt
 %  motorns vridmoment, för lastfall a, b och c.
 %  Körs från bakaxel.m eller bakaxel_parameterstudie.m.
 %
 %  Riktningar: "uppåt" = +y, "bakåt" = +z, x längs axeln från vänster hjul.
-%  Lagerkrafterna är krafter SOM VERKAR PÅ AXELN.
-% =====================================================================
+
+
 
 v = v_kmh/3.6;                     % maxfart [m/s]
 
-%% ---------- Lastfall a: acceleration ----------
+%% Lastfall a: acceleration 
 FL_a = 0.5*rho*c*A*v_acc^2;        % luftmotstånd
 FD_a = m*a1 + FL_a;                % total drivkraft (Newton 2 i x-led)
 
@@ -23,8 +22,7 @@ Mv_a     = FD_a*dh/2;              % motorns vridmoment
 R_vert_a = Nb_a/2;                 % per lager, nedåt
 R_hor_a  = FD_a/2;                 % per lager, bakåt
 
-%% ---------- Lastfall b: inbromsning från maxfart ----------
-FL_b = 0.5*rho*c*A*v^2;
+%% Lastfall b: inbromsning från maxfart
 FB_b = m*a2 - FL_b;                % bromskraft från marken (luften hjälper till)
 
 Nb_b = (m*g*df + FL_b*(h + h1) - m*a2*h) / (df + db);
@@ -36,7 +34,7 @@ R_vert_b = Nb_b/2;                 % per lager, nedåt
 R_hor_b  = FB_b/2 + Fb;            % per lager, framåt
 Mv_b     = 0;                      % motorn frikopplad
 
-%% ---------- Lastfall c: kurvtagning ----------
+%% Lastfall c: kurvtagning 
 % Största fart där innerhjulen precis behåller markkontakten
 gamma_krit = sqrt(g*L*R/(2*h)) / v;
 gamma = min(1, gamma_krit);        % högst maxfarten

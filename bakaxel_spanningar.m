@@ -1,16 +1,10 @@
-% =====================================================================
-%  BAKAXEL - DEL 3 (KAPITEL 3, PUNKT II-III): SPÄNNINGAR OCH SÄKERHETER
-%
+
 %  Räknar, för en given diameter D (variabeln D måste vara satt):
-%   II.  nominella spänningar längs hela axeln
-%   III. spänningar i ansatsen med spänningskoncentration (Kt)
-%   och säkerheten mot plasticering och utmattning för varje lastfall.
-%  Körs efter bakaxel_snittstorheter.m.
-% =====================================================================
+
 
 d = kvot*D;                        % diameter vid hjul och lager
 
-%% ---------- Spänningskoncentrationsfaktorer i ansatsen ----------
+%% Spänningskoncentrationsfaktorer i ansatsen 
 if isempty(Kt_fast)
     % Kurvanpassning (Peterson) för axel med ansats och hålkäl.
     % t = h/rho1 och X = 2h/D, där h = (D - d)/2 är ansatsens höjd.
@@ -35,14 +29,14 @@ sqrt_a = 1.24 - 2.25e-3*sigma_B + 1.60e-6*sigma_B^2 - 4.11e-10*sigma_B^3;  % [sq
 q  = 1/(1 + sqrt_a/sqrt(rho1*1000));
 Kf = 1 + q*(Kt_boj - 1);
 
-%% ---------- Tvärsnittsstorheter ----------
+%%  Tvärsnittsstorheter 
 dia = d + (D - d)*mitten;          % lokal diameter längs axeln
 Ar  = pi*dia.^2/4;                 % area
 Wb  = pi*dia.^3/32;                % böjmotstånd
 Wv  = pi*dia.^3/16;                % vridmotstånd
 Ad  = pi*d^2/4;  Wbd = pi*d^3/32;  Wvd = pi*d^3/16;   % i ansatsen (diameter d)
 
-%% ---------- II. Nominella spänningar längs axeln [MPa] ----------
+%% Nominella spänningar längs axeln 
 sig_N = zeros(3, numel(x));  sig_b = sig_N;  tau = sig_N;  sig_e = sig_N;
 for k = 1:3
     sig_N(k,:) = abs(N_all(k,:))./Ar/1e6;          % från normalkraft
@@ -51,7 +45,7 @@ for k = 1:3
     sig_e(k,:) = sqrt((sig_N(k,:) + sig_b(k,:)).^2 + 3*tau(k,:).^2);  % von Mises
 end
 
-%% ---------- III. Ansatsen vid lager A och B [MPa] ----------
+%% Ansatsen vid lager A och B 
 % Kolumn 1 = ansats vid lager A, kolumn 2 = ansats vid lager B
 sig_ans = zeros(3,2);  tau_ans = sig_ans;  sige_ans = sig_ans;  sa_ans = sig_ans;
 ians = [iA, iB];
@@ -65,7 +59,7 @@ for k = 1:3
     end
 end
 
-%% ---------- Säkerheter för varje lastfall ----------
+%%Säkerheter för varje lastfall
 n_s = zeros(1,3);  n_u = zeros(1,3);
 for k = 1:3
     % Plasticering: högsta av nominell spänning längs axeln och ansatsen

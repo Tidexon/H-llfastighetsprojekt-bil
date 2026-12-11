@@ -1,12 +1,11 @@
-% =====================================================================
-%  BAKAXEL - DEL 4 (KAPITEL 3, PUNKT IV-V): DIMENSIONERING
-%
+
+
 %  Ökar D i steg om 0,1 mm och kör bakaxel_spanningar.m för varje D.
 %   IV. minsta D där säkerheten mot plasticering n_s >= ns
 %   V.  minsta D där säkerheten mot utmattning  n_u >= nu
 %  Kt beror på rho1/d och ändras alltså med D, därför itereras det.
 %  Körs efter bakaxel_snittstorheter.m.
-% =====================================================================
+
 
 D_lista = 0.010:0.0001:0.150;      % prövade diametrar [m]
 D_plast = NaN(1,3);                % krav mot plasticering, per lastfall
@@ -32,7 +31,7 @@ if any(isnan([D_plast, D_utm]))
     fprintf('VARNING: inget D mellan %.0f och %.0f mm uppfyller kraven.\n', ...
             D_lista(1)*1000, D_lista(end)*1000);
 else
-    D_krav = max([D_plast, D_utm]);              % erforderlig diameter
+    D_krav = max([D_plast, D_utm]);              %  diameter
     D_vald = ceil(round(D_krav*1e4)/10)/1000;    % avrundat uppåt till hel mm
     [~, k_krit] = max(max(D_plast, D_utm));      % dimensionerande lastfall
 end

@@ -1,17 +1,7 @@
-% =====================================================================
-%  BAKAXEL - HUVUDPROGRAM
-%  SE1010 Hållfasthetslära gk med projekt, projekt 215
-%
+
+
 %  Ändra indata i bakaxel_parametrar.m och kör den här filen.
-%  Programmet:
-%    1. räknar de yttre krafterna (kapitel 2)
-%    2. räknar snittstorheterna längs axeln (punkt I)
-%    3. dimensionerar D mot plasticering och utmattning (punkt II-V)
-%    4. skriver ut resultaten och ritar snittstorheter och spänningar
-%
-%  Alla filerna måste ligga i samma mapp.
-%  Enheter: N, Nm, MPa, m (diametrar skrivs ut i mm).
-% =====================================================================
+
 
 clear; clc; close all;
 
@@ -110,16 +100,14 @@ fprintf('Erforderlig diameter: D = %.1f mm  ->  vald D = %.0f mm, d = %.1f mm\n'
 fprintf('==========================================================\n');
 
 %% ======================= GRAFER =======================
-% Större typsnitt i alla figurer, så att de går att läsa när de skalas ned
-% i rapporten. Titlar och axeltexter blir automatiskt lite större än siffrorna.
+
 set(groot, 'defaultAxesFontSize', 13);
 
 xmm = x*1000;
 Ty_all = [Ty_a; Ty_b; Ty_c];   Tz_all = [Tz_a; Tz_b; Tz_c];
 My_all = [My_a; My_b; My_c];   Mz_all = [Mz_a; Mz_b; Mz_c];
 
-% Snittstorheter, en figur per lastfall. Figuren görs stor så att de sex
-% delgraferna får plats med det större typsnittet.
+% Snittstorheter
 xmark = [0 b1 L/2 L-b1 L]*1000;
 for k = 1:3
     figure('Name', ['Snittstorheter, lastfall ' namn{k}], 'Position', [100 100 950 850]);
@@ -133,8 +121,7 @@ for k = 1:3
     sgtitle(['Lastfall ' namn{k}]);
 end
 
-% Nominell effektivspänning (von Mises) längs axeln, alla tre lastfallen i
-% samma graf. Figuren görs bred så att förklaringen inte täcker topparna.
+% Nominell effektivspänning (von Mises) .
 figure('Name', 'Nominella spänningar', 'Position', [100 100 950 550]);
 plot(xmm, sig_e(1,:), xmm, sig_e(2,:), xmm, sig_e(3,:), 'LineWidth', 1.5);
 hold on;
@@ -164,9 +151,7 @@ lgd = legend('Lastfall a (acceleration)', 'Lastfall b (inbromsning)', 'Lastfall 
        'Location', 'north');
 set(lgd, 'FontSize', 14);
 
-% Säkerhet mot utmattning som funktion av diametern D. Spänningarna räknas
-% om för varje D (med sitt eget Kt), och n_u jämförs med kravet. Där en kurva
-% skär kravlinjen ligger lastfallets erforderliga diameter.
+% Säkerhet mot utmattning som funktion av diametern D. 
 D_redovisad = D;
 D_plot  = (30:0.25:70)/1000;
 nu_plot = zeros(3, numel(D_plot));
@@ -207,9 +192,7 @@ lgd = legend('Lastfall a (acceleration)', 'Lastfall b (inbromsning)', ...
        'Lastfall c (kurvtagning)', 'Location', 'northeast');
 set(lgd, 'FontSize', 14);
 
-% Ljust tema på alla figurer, så att de blir tydliga när de sparas till
-% rapporten även om MATLAB är inställt på mörkt tema (funktionen theme
-% finns från R2025a; i äldre versioner är figurerna redan ljusa).
+
 if exist('theme', 'file') || exist('theme', 'builtin')
     figurer = findobj('Type', 'figure');
     for f = figurer'

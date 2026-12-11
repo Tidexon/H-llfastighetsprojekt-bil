@@ -1,11 +1,6 @@
-% =====================================================================
+
 %  BAKAXEL - INDATA
-%  SE1010 Hållfasthetslära gk med projekt, projekt 215
-%
-%  Det här är den enda filen som behöver ändras. Alla andra filer läser
-%  sina värden härifrån. Kör sedan bakaxel.m (en beräkning) eller
-%  bakaxel_parameterstudie.m (diametern för olika parametervärden).
-% =====================================================================
+
 
 %% Belastning (tabell 1)
 v_kmh = 100;       % maxfart [km/h]
@@ -36,11 +31,11 @@ kvot  = 0.6;       % d = kvot*D (diameter vid hjul och lager)
 
 %% Material - KONTROLLERA MOT FORMELSAMLINGEN FÖR ERT VALDA STÅL
 % (typvärden för ett seghärdat stål, t.ex. SS 2541-03)
-sigma_s = 700;     % sträckgräns [MPa]
-sigma_B = 900;     % brottgräns [MPa]  (används bara för kälkänsligheten q)
-sigma_u = 400;     % utmattningsgräns, växlande böjning [MPa]
-lambda  = 0.85;    % ytfaktor (svarvad yta)
-delta   = 0.90;    % storleksfaktor
+sigma_s = 690;     % sträckgräns [MPa]
+sigma_B = 880;     % brottgräns [MPa]  (används bara för kälkänsligheten q)
+sigma_u = 460;     % utmattningsgräns, växlande böjning [MPa]
+lambda  = 0.72;    % ytfaktor (finsvarvad yta)
+delta   = 0.95;    % storleksfaktor
 
 %% Säkerhetsfaktorer
 ns = 2.5;          % mot plastisk deformation
@@ -55,4 +50,4 @@ Kt_fast = [];
 
 % Diameter [m] som spänningarna i graferna ritas för.
 % [] = använd den diameter som dimensioneringen ger.
-D_graf = 0.030;
+D_graf = [];
